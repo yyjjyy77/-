@@ -36,7 +36,7 @@ jobs:
             head -c 100 "$f" | grep -q '^<svg' || { echo "::error::$f is not an SVG"; exit 1; }
             grep -qi "$repo" "$f" || { echo "::error::$f does not chart $repo"; exit 1; }
            grep -Eq '>[0-9]+(\.[0-9]+)?K?</text>' "$f" || { echo "::error::$f has no star data"; exit 1; }
-
+          done
       - name: Publish to the charts branch
         env:
           GH_TOKEN: ${{ github.token }}
